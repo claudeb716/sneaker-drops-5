@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Scanner;
 
 @Component
@@ -30,18 +31,52 @@ public class StartUpRunner implements CommandLineRunner {
                 System.out.println("""
                         === Sneaker Library ===
                         1) List all Games
+                        2) Find by Year
+                        3) Find by Model
+                        4) Find by Price
                         0) Quit
                         =======================
                 """);
 
             switch(userScanner.nextInt()){
                 case 1 -> listSneakers();
+                case 2 -> findByReleaseYear(userScanner);
+                case 3 -> findByModel(userScanner);
+                case 4 -> findByPrice(userScanner);
                 case 0 -> running = false;
                 default -> System.out.println("Unknown option");
             }
 
         }
 
+    }
+    private void findByReleaseYear(Scanner scanner){
+        System.out.println("Release Year:");
+        int year = scanner.nextInt();
+
+        for (Sneaker sneaker :sneakerRepository.findByReleaseYear(year)) {
+            System.out.println(sneaker.getModel() + "\n Release Year :( " + sneaker.getReleaseYear() +" ) ");
+
+        }
+    }
+    private void findByModel(Scanner scanner){
+        System.out.println("model:");
+        String model = scanner.nextLine();
+
+        for (Sneaker sneaker : sneakerRepository.findByModelContaining(model)) {
+            System.out.println("\n model : " + sneaker.getModel());
+
+        }
+    }
+    private void findByPrice(Scanner scanner){
+
+        System.out.println("Price:");
+        double price = scanner.nextDouble();
+
+        for (Sneaker sneaker : sneakerRepository.findByPriceLessThan(price)) {
+            System.out.println(sneaker.getModel() + "\n Price :( " + sneaker.getPrice() +" ) ");
+
+        }
     }
     private void listSneakers() {
         System.out.println(" You have " + sneakerRepository.count() + "Sneakers");
